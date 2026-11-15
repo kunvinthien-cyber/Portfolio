@@ -107,6 +107,10 @@ const sendMessage = async () => {
             >
               <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
+            <a
+             href="https://t.me/vinthien" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Telegram">
+              <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
 
