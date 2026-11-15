@@ -12,6 +12,7 @@ const activeProjectIndex = ref(0)
 const projectScrollProgress = ref(0)
 let pointerFrame = null
 let stackFrame = null
+let stackScrollEndTimer = null
 let pendingPointer = null
 const tiltResetTimers = new Map()
 
@@ -122,6 +123,14 @@ const handleWindowResize = () => {
 }
 
 const handleWindowScroll = () => {
+  if (desktopStack.value && projectTrack.value) {
+    projectTrack.value.classList.add('is-scrolling')
+    if (stackScrollEndTimer !== null) window.clearTimeout(stackScrollEndTimer)
+    stackScrollEndTimer = window.setTimeout(() => {
+      projectTrack.value?.classList.remove('is-scrolling')
+      stackScrollEndTimer = null
+    }, 140)
+  }
   resetAllCardTilts()
   scheduleStackDepthUpdate()
 }
@@ -161,6 +170,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (pointerFrame !== null) window.cancelAnimationFrame(pointerFrame)
   if (stackFrame !== null) window.cancelAnimationFrame(stackFrame)
+  if (stackScrollEndTimer !== null) window.clearTimeout(stackScrollEndTimer)
   tiltResetTimers.forEach((timer) => window.clearTimeout(timer))
   tiltResetTimers.clear()
   window.removeEventListener('scroll', handleWindowScroll)
@@ -279,12 +289,12 @@ onBeforeUnmount(() => {
             </span>
           </div>
 
-          <div class="mt-5 flex flex-wrap items-center gap-2">
+          <div class="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-2">
             <a
               :href="project.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-3d inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-200/40 hover:bg-cyan-200/10 hover:text-cyan-100"
+              class="btn-3d inline-flex min-h-10 w-fit items-center gap-2 whitespace-nowrap rounded-full border border-white/15 px-2 py-2 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-200/40 hover:bg-cyan-200/10 hover:text-cyan-100 sm:px-4"
             >
               {{ props.t.openProject }}
               <i
@@ -297,7 +307,7 @@ onBeforeUnmount(() => {
               :href="project.repo"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-3d inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-cyan-200/30 hover:bg-cyan-200/10 hover:text-cyan-100"
+              class="btn-3d inline-flex min-h-10 w-fit items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-2 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-cyan-200/30 hover:bg-cyan-200/10 hover:text-cyan-100 sm:px-4"
             >
               {{ props.t.sourceCode }}
               <i class="fa-brands fa-github text-xs" aria-hidden="true"></i>

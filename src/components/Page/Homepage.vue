@@ -11,9 +11,9 @@
  const navItems = [
    { id: 'about', label: 'about' },
    { id:'education', label:'education'},
-   { id: 'projects', label: 'caseStudies' },
-   { id: 'skills', label: 'stack' },
+   { id: 'skills', label: 'stack' }, 
    { id: 'experience', label: 'experience' },
+   { id: 'projects', label: 'caseStudies' },
    { id: 'contact', label: 'contact' },
  ]
 

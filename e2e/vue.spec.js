@@ -245,6 +245,61 @@ test('project cards respond to mouse movement with 3D tilt and glare', async ({ 
   await card.getByRole('button', { name: 'Show less' }).click()
 })
 
+test('desktop project cards stay visible when hovered in the visible stack', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto'
+  })
+
+  const section = page.locator('#projects')
+  const cards = page.locator('.project-carousel-card')
+  const card = cards.nth(2)
+  await section.scrollIntoViewIfNeeded()
+  const stackStart = await card.evaluate((element) => {
+    const track = element.parentElement
+    const trackTop = track.getBoundingClientRect().top + window.scrollY
+    const trackPadding = Number.parseFloat(getComputedStyle(track).paddingTop) || 0
+    const precedingHeight = [...track.querySelectorAll('.project-carousel-card')]
+      .slice(0, 2)
+      .reduce((height, previousCard) => height + previousCard.offsetHeight, 0)
+    return trackTop + trackPadding + precedingHeight - (window.innerHeight - 250)
+  })
+  await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), stackStart)
+  await expect(section).toHaveClass(/is-visible/)
+  await expect.poll(() => cards.first().evaluate((element) => getComputedStyle(element).opacity))
+    .toBe('1')
+  await expect(page.locator('.project-carousel')).not.toHaveClass(/is-scrolling/)
+  const bounds = await card.boundingBox()
+  await page.mouse.move(0, 0)
+  await page.mouse.move(bounds.x + bounds.width * 0.85, bounds.y + bounds.height * 0.2)
+
+  await expect(card).toHaveClass(/is-tilted/)
+  await expect(card).toHaveCSS('opacity', '1')
+  await expect(cards.nth(1)).toHaveCSS('opacity', '1')
+})
+
+test('project section stays in place while entering the viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  const section = page.locator('#projects')
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto'
+    const element = document.querySelector('#projects')
+    window.scrollTo({
+      top: element.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2,
+      behavior: 'instant',
+    })
+  })
+
+  await expect(section).toHaveClass(/is-visible/)
+  const initialTop = await section.evaluate((element) => element.getBoundingClientRect().top)
+  await page.waitForTimeout(180)
+  const nextTop = await section.evaluate((element) => element.getBoundingClientRect().top)
+
+  expect(Math.abs(nextTop - initialTop)).toBeLessThan(1)
+})
+
 test('desktop project stack scales with the next card on scroll in either direction', async ({
   page,
 }) => {
@@ -253,6 +308,7 @@ test('desktop project stack scales with the next card on scroll in either direct
   await page.goto('/')
   const cards = page.locator('.project-carousel-card')
   const firstCard = cards.first()
+  const projectTrack = page.locator('.project-carousel')
   const progressbar = page.getByRole('progressbar', { name: 'Featured Work' })
   await page.locator('#projects').scrollIntoViewIfNeeded()
   await page.evaluate(() => {
@@ -267,6 +323,18 @@ test('desktop project stack scales with the next card on scroll in either direct
     return trackTop + trackPadding + previousCardHeight - (window.innerHeight - 250)
   })
   await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), nextCardStart)
+  await page.waitForFunction(() => {
+    const track = document.querySelector('.project-carousel')
+    const card = track.querySelector('.project-carousel-card')
+    return (
+      track.classList.contains('is-scrolling') &&
+      !getComputedStyle(card).transitionProperty.split(', ').includes('transform')
+    )
+  })
+  await expect(projectTrack).not.toHaveClass(/is-scrolling/)
+  await expect
+    .poll(() => firstCard.evaluate((element) => getComputedStyle(element).transitionProperty))
+    .toContain('transform')
   await expect
     .poll(() =>
       firstCard.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--stack-scale'))),
@@ -326,7 +394,7 @@ test('responsive layouts stay within viewport and preserve their expected card l
 }) => {
   await page.goto('/')
 
-  for (const width of [360, 375, 390, 414]) {
+  for (const width of [320, 360, 375, 390, 414, 540]) {
     await page.setViewportSize({ width, height: 844 })
     const layout = await page.evaluate(() => {
       const getTrackState = (selector) => {
@@ -366,7 +434,7 @@ test('responsive layouts stay within viewport and preserve their expected card l
     await expect(page.locator('#mobile-navigation')).toBeHidden()
   }
 
-  for (const width of [768, 820, 1024]) {
+  for (const width of [640, 700, 768, 820, 1024, 1099]) {
     await page.setViewportSize({ width, height: 1024 })
     const layout = await page.evaluate(() => {
       const projects = document.querySelector('.project-carousel')
@@ -391,7 +459,7 @@ test('responsive layouts stay within viewport and preserve their expected card l
     expect(layout.documentWidth, `document overflow at ${width}px`).toBeLessThanOrEqual(
       layout.viewportWidth,
     )
-    expect(layout.columns).toBe(2)
+    expect(layout.columns).toBe(width >= 768 ? 2 : 1)
     expect(layout.controlsWrap).toBe('nowrap')
     if (width >= 1024) {
       expect(layout.boxes[0].right).toBeLessThanOrEqual(layout.boxes[1].left + 1)
@@ -399,14 +467,16 @@ test('responsive layouts stay within viewport and preserve their expected card l
     }
   }
 
-  for (const width of [1280, 1440, 1920]) {
+  for (const width of [1100, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 })
     const layout = await page.evaluate(() => {
       const shell = document.querySelector('.section-shell').getBoundingClientRect()
+      const projectCard = document.querySelector('.project-card')
       return {
         documentWidth: document.documentElement.scrollWidth,
         viewportWidth: document.documentElement.clientWidth,
         sectionWidth: shell.width,
+        projectCardPosition: getComputedStyle(projectCard).position,
         centered: Math.abs(
           shell.left + shell.width / 2 - document.documentElement.clientWidth / 2,
         ) < 2,
@@ -416,6 +486,7 @@ test('responsive layouts stay within viewport and preserve their expected card l
     expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth)
     expect(layout.sectionWidth).toBeLessThanOrEqual(1152)
     expect(layout.centered).toBe(true)
+    expect(layout.projectCardPosition).toBe('sticky')
   }
 })
 

@@ -1,5 +1,5 @@
-﻿import khMaketPreview from '@/assets/IMG/khmaket-preview.png'
-import posPreview from '@/assets/IMG/image copy.png'
+﻿import khMaketPreview from '@/assets/IMG/product.jpg'
+import posPreview from '@/assets/IMG/e-com.jpg'
 import portfolioPreview from '@/assets/IMG/portfolio-preview.png'
 
 export const projects = [
