@@ -1,6 +1,7 @@
  <script setup>
  import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
  import { ArrowUpRight, Sparkles } from 'lucide-vue-next'
+ import SeasonalThemeSelector from '@/components/SeasonalThemeSelector.vue'
  import { usePreferencesStore } from '@/stores/preferences'
 
  const props = defineProps({ t: { type: Object, required: true } })
@@ -16,6 +17,10 @@
    { id: 'projects', label: 'caseStudies' },
    { id: 'contact', label: 'contact' },
  ]
+
+ const setLanguage = (language) => {
+   preferences.setLanguage(language)
+ }
 
  const isOpen = ref(false)
  const activeSection = ref('')
@@ -124,14 +129,15 @@
    if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateNavState)
  }
 
- const setLanguage = (language) => {
-   preferences.setLanguage(language)
- }
-
  const toggleMotion = () => {
    preferences.toggleMotion()
    emit('motion-change')
  }
+
+ const themeToggleLabel = () =>
+   preferences.seasonalTheme === 'default'
+     ? `${props.t.theme}: ${preferences.theme === 'dark' ? 'light' : 'dark'}`
+     : props.t.seasonalThemeControlsAppearance
 
  const observeSections = () => {
    sectionObserver?.disconnect()
@@ -211,7 +217,7 @@
          </span>
        </a>
 
-       <nav :aria-label="props.t.mainNavigation" class="items-center hidden gap-0.5 xl:gap-1 lg:flex">
+        <nav :aria-label="props.t.mainNavigation" class="items-center hidden gap-0.5 xl:gap-1 lg:flex">
          <a
            v-for="item in navItems"
            :key="item.id"
@@ -230,13 +236,13 @@
        </nav>
 
        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-         <div class="items-center hidden p-1 text-xs border rounded-full border-white/10 bg-white/3 sm:flex">
+         <div class="hidden items-center p-1 text-xs border rounded-full border-white/10 bg-white/3 sm:flex">
            <button
              type="button"
              class="preference-button"
              :class="{ 'preference-button-active': preferences.language === 'en' }"
              :aria-pressed="preferences.language === 'en'"
-             :aria-label="`${props.t.language}: English`"
+             aria-label="English"
              @click="setLanguage('en')"
            >
              EN
@@ -246,7 +252,7 @@
              class="preference-button"
              :class="{ 'preference-button-active': preferences.language === 'kh' }"
              :aria-pressed="preferences.language === 'kh'"
-             :aria-label="`${props.t.language}: Khmer`"
+             aria-label="Khmer"
              @click="setLanguage('kh')"
            >
              ខ្មែរ
@@ -256,7 +262,7 @@
            type="button"
            class="theme-toggle motion-toggle inline-flex gap-1.5 px-2"
            :aria-pressed="preferences.motionEnabled"
-           :aria-label="preferences.motionEnabled ? props.t.disableAnimations : props.t.enableAnimations"
+            :aria-label="preferences.motionEnabled ? props.t.disableAnimations : props.t.enableAnimations"
            :title="preferences.motionEnabled ? props.t.disableAnimations : props.t.enableAnimations"
            @click="toggleMotion"
          >
@@ -265,25 +271,29 @@
              {{ preferences.motionEnabled ? props.t.animationsOn : props.t.animationsOff }}
            </span>
          </button>
+         <SeasonalThemeSelector :t="props.t" />
          <button
            type="button"
            class="hidden theme-toggle sm:inline-flex"
+           :disabled="preferences.seasonalTheme !== 'default'"
            :aria-pressed="preferences.theme === 'light'"
-           :aria-label="`${props.t.theme}: ${preferences.theme === 'dark' ? 'light' : 'dark'}`"
+            :aria-label="themeToggleLabel()"
+           :title="themeToggleLabel()"
            @click="preferences.toggleTheme()"
          >
-           <i :class="preferences.theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'" aria-hidden="true"></i>
+            <i :class="preferences.theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'" aria-hidden="true"></i>
          </button>
          <a
            :href="githubUrl"
            target="_blank"
            rel="noopener noreferrer"
-           class="hidden min-h-10 px-3 text-sm button-secondary xl:px-4 sm:inline-flex"
+           aria-label="GitHub"
+           title="GitHub"
+           class="hidden min-h-10 w-10 items-center justify-center text-sm button-secondary sm:inline-flex"
          >
            <i class="fa-brands fa-github" aria-hidden="true"></i>
-           <span>GitHub</span>
          </a>
-         <a href="#contact" class="btn-3d hidden hire-button sm:inline-flex" @click.prevent="scrollToSection('contact')">
+          <a href="#contact" class="btn-3d hidden hire-button sm:inline-flex" @click.prevent="scrollToSection('contact')">
            {{ props.t.hireMe }}
            <ArrowUpRight :size="14" aria-hidden="true" />
          </a>
@@ -316,6 +326,7 @@
            :aria-label="props.t.mobileNavigation"
            ref="mobileNavigation"
            class="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 rounded-2xl border border-white/10 bg-slate-950/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden"
+            style="max-height: calc(100dvh - 6rem); overflow-y: auto; overscroll-behavior: contain"
          >
            <a
              v-for="item in navItems"
@@ -324,6 +335,9 @@
              :aria-current="activeSection === item.id ? 'location' : undefined"
              :class="[
                'flex items-center justify-between rounded-xl px-4 py-3 text-sm transition-colors',
+               preferences.isKhmer
+                 ? 'min-h-[3.25rem] py-[0.9rem] text-[1.05rem] font-medium leading-[1.7]'
+                 : '',
                activeSection === item.id
                  ? 'bg-cyan-300/10 text-cyan-200'
                  : 'text-slate-300 hover:bg-white/5 hover:text-white',
@@ -354,36 +368,37 @@
              {{ props.t.hireMe }}
              <ArrowUpRight :size="14" aria-hidden="true" />
            </a>
-            <div class="flex items-center p-1 text-xs border rounded-full border-white/10 bg-white/3 sm:hidden">
-              <button
-                type="button"
-                class="preference-button"
-                :class="{ 'preference-button-active': preferences.language === 'en' }"
-                :aria-pressed="preferences.language === 'en'"
-                aria-label="English"
-                @click="setLanguage('en')"
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                class="preference-button"
-                :class="{ 'preference-button-active': preferences.language === 'kh' }"
-                :aria-pressed="preferences.language === 'kh'"
-                aria-label="Khmer"
-                @click="setLanguage('kh')"
-              >
-                ខ្មែរ
-              </button>
-            </div>
-            <button
-              type="button"
-              class="theme-toggle sm:hidden"
-              :aria-label="`${props.t.theme}: ${preferences.theme === 'dark' ? 'light' : 'dark'}`"
-              @click="preferences.toggleTheme()"
-            >
-              <i :class="preferences.theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'" aria-hidden="true"></i>
-            </button>
+           <div class="flex items-center p-1 mt-2 text-xs border rounded-full border-white/10 bg-white/3 sm:hidden">
+             <button
+               type="button"
+               class="preference-button"
+               :class="{ 'preference-button-active': preferences.language === 'en' }"
+               :aria-pressed="preferences.language === 'en'"
+               aria-label="English"
+               @click="setLanguage('en')"
+             >
+               EN
+             </button>
+             <button
+               type="button"
+               class="preference-button"
+               :class="{ 'preference-button-active': preferences.language === 'kh' }"
+               :aria-pressed="preferences.language === 'kh'"
+               aria-label="Khmer"
+               @click="setLanguage('kh')"
+             >
+               ខ្មែរ
+             </button>
+           </div>
+           <button
+             type="button"
+             class="theme-toggle sm:hidden"
+             :disabled="preferences.seasonalTheme !== 'default'"
+               :aria-label="themeToggleLabel()"
+             @click="preferences.toggleTheme()"
+           >
+               <i :class="preferences.theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'" aria-hidden="true"></i>
+           </button>
          </nav>
        </Transition>
      </header>

@@ -1,0 +1,117 @@
+@keyframes hero-intro {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scroll-section-enter {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(5deg) translateY(38px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes skills-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes portrait-run-frame {
+  0% {
+    top: -9%;
+    left: 0%;
+    transform: translate(-50%, -50%) rotate(0);
+  }
+  22% {
+    top: -9%;
+    left: 100%;
+    transform: translate(-50%, -50%) rotate(0);
+  }
+  25% {
+    top: 0%;
+    left: 109%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  47% {
+    top: 100%;
+    left: 109%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  50% {
+    top: 109%;
+    left: 100%;
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+  72% {
+    top: 109%;
+    left: 0%;
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+  75% {
+    top: 100%;
+    left: -9%;
+    transform: translate(-50%, -50%) rotate(270deg);
+  }
+  97% {
+    top: 0%;
+    left: -9%;
+    transform: translate(-50%, -50%) rotate(270deg);
+  }
+  100% {
+    top: -9%;
+    left: 0%;
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes pet-run-bob {
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pet-run-legs {
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes pet-run-tail {
+  to {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes seasonal-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes seasonal-button-burst { from { opacity:.95; transform:scale(.72); } to { opacity:0; transform:scale(1.35); } }

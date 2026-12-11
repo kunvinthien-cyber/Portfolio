@@ -1,0 +1,186 @@
+.seasonal-selector {
+  z-index: 120;
+}
+
+.seasonal-selector-menu {
+  max-height: min(80vh, 34rem);
+  overflow-y: auto;
+  animation: seasonal-menu-enter 160ms ease-out;
+}
+
+.seasonal-option {
+  display: flex;
+  width: 100%;
+  min-height: 2.4rem;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 0.7rem;
+  padding: 0.45rem 0.65rem;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  text-align: left;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.seasonal-option:hover,
+.seasonal-option:focus-visible,
+.seasonal-option-active {
+  color: #f8fafc;
+  background: rgb(103 232 249 / 10%);
+  outline: none;
+}
+
+.seasonal-option-indicator {
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #67e8f9;
+  box-shadow: 0 0 0.75rem rgb(103 232 249 / 80%);
+}
+
+.seasonal-selector-divider {
+  height: 1px;
+  margin: 0.45rem 0;
+  background: rgb(148 163 184 / 16%);
+}
+
+.app-shell[data-seasonal-theme='valentines'] {
+  --seasonal-page: #1b0917;
+  --seasonal-surface: #301324;
+  --seasonal-accent: #ff83a6;
+  --seasonal-accent-soft: rgb(255 101 147 / 13%);
+  --seasonal-accent-strong: #e44879;
+  --seasonal-accent-blue: #d98bff;
+}
+
+.app-shell[data-seasonal-theme='newyear'] .portfolio,
+.app-shell[data-seasonal-theme='valentines'] .portfolio,
+.app-shell[data-seasonal-theme='halloween'] .portfolio,
+.app-shell[data-seasonal-theme='spring'] .portfolio {
+  --page: var(--seasonal-page);
+  --surface: var(--seasonal-surface);
+  --surface-raised: color-mix(in srgb, var(--seasonal-surface) 78%, white);
+  --accent: var(--seasonal-accent);
+  --accent-soft: var(--seasonal-accent-soft);
+  --accent-strong: var(--seasonal-accent-strong);
+  --accent-blue: var(--seasonal-accent-blue);
+  --border-glow: color-mix(in srgb, var(--seasonal-accent) 34%, transparent);
+  --ambient-glow: color-mix(in srgb, var(--seasonal-accent) 12%, transparent);
+}
+
+.app-shell[data-seasonal-theme='newyear'] .hero-title > span,
+.app-shell[data-seasonal-theme='valentines'] .hero-title > span,
+.app-shell[data-seasonal-theme='halloween'] .hero-title > span,
+.app-shell[data-seasonal-theme='spring'] .hero-title > span {
+  background: linear-gradient(100deg, var(--seasonal-accent), var(--seasonal-accent-blue));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-shell[data-seasonal-theme='newyear'] .seasonal-canvas,
+.app-shell[data-seasonal-theme='valentines'] .seasonal-canvas,
+.app-shell[data-seasonal-theme='halloween'] .seasonal-canvas,
+.app-shell[data-seasonal-theme='spring'] .seasonal-canvas {
+  z-index: 80;
+  opacity: 0.58;
+}
+
+.app-shell[data-seasonal-theme='newyear'] .portfolio > main,
+.app-shell[data-seasonal-theme='newyear'] .portfolio > footer,
+.app-shell[data-seasonal-theme='newyear'] .portfolio > #chatbot,
+.app-shell[data-seasonal-theme='valentines'] .portfolio > main,
+.app-shell[data-seasonal-theme='valentines'] .portfolio > footer,
+.app-shell[data-seasonal-theme='valentines'] .portfolio > #chatbot,
+.app-shell[data-seasonal-theme='halloween'] .portfolio > main,
+.app-shell[data-seasonal-theme='halloween'] .portfolio > footer,
+.app-shell[data-seasonal-theme='halloween'] .portfolio > #chatbot,
+.app-shell[data-seasonal-theme='spring'] .portfolio > main,
+.app-shell[data-seasonal-theme='spring'] .portfolio > footer,
+.app-shell[data-seasonal-theme='spring'] .portfolio > #chatbot {
+  position: relative;
+  z-index: 1;
+}
+
+.app-shell[data-seasonal-theme='newyear'] .portfolio,
+.app-shell[data-seasonal-theme='valentines'] .portfolio,
+.app-shell[data-seasonal-theme='halloween'] .portfolio,
+.app-shell[data-seasonal-theme='spring'] .portfolio {
+  color: #f4f3fa;
+}
+
+html:has(.app-shell[data-seasonal-theme='valentines']) {
+  background: #1b0917;
+}
+
+body:has(.app-shell[data-seasonal-theme='valentines']) {
+  background:
+    radial-gradient(ellipse at 72% 25%, rgb(177 45 97 / 24%), transparent 44%),
+    radial-gradient(ellipse at 18% 72%, rgb(124 39 118 / 20%), transparent 45%),
+    linear-gradient(180deg, #1b0917, #301324 72%, #1a0d20);
+  background-attachment: fixed;
+  transition: background-color 650ms ease;
+}
+
+.app-shell[data-seasonal-theme='newyear'] .portfolio,
+.app-shell[data-seasonal-theme='valentines'] .portfolio,
+.app-shell[data-seasonal-theme='halloween'] .portfolio,
+.app-shell[data-seasonal-theme='spring'] .portfolio {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* Seasonal cinematic environment layering */
+
+.portfolio { position: relative; z-index: 1; }
+
+.seasonal-canvas { z-index: 0 !important; opacity: .62; }
+
+.portfolio > main,
+.portfolio > .scroll-progress,
+.portfolio > .hero-nav,
+.portfolio > *:not(.seasonal-canvas):not(.seasonal-experience) { position: relative; z-index: 2; }
+
+/* Seasonal interactive polish: each theme gets its own hover burst and cursor palette. */
+
+.portfolio[data-seasonal-theme='valentines'] { --seasonal-fx: #ff83b7; --seasonal-fx-glow: #ff83b788; }
+
+.portfolio[data-seasonal-theme='default'] { --seasonal-fx: #45d8ff; --seasonal-fx-glow: #45d8ff88; }
+
+.portfolio button:not(.seasonal-option), .portfolio a { position: relative; isolation: isolate; }
+
+.portfolio button:not(.seasonal-option):hover,
+.portfolio a:hover { box-shadow: 0 0 0 1px var(--seasonal-fx-glow), 0 0 22px var(--seasonal-fx-glow); }
+
+.portfolio button:not(.seasonal-option):hover::after,
+.portfolio a:hover::after {
+  content: ''; position: absolute; inset: -5px; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at 20% 50%,var(--seasonal-fx-glow),transparent 34%),radial-gradient(circle at 80% 50%,var(--seasonal-fx-glow),transparent 34%);
+  animation: seasonal-button-burst .65s ease-out both;
+}
+
+.portfolio[data-seasonal-theme='valentines'] button:not(.seasonal-option):hover::after,
+.portfolio[data-seasonal-theme='valentines'] a:hover::after { background: radial-gradient(circle,#ff8ab9 0 3px,transparent 4px); background-size:17px 17px; }
+
+@media (prefers-reduced-motion: reduce) { .portfolio button:hover::after,.portfolio a:hover::after { animation:none; } }
+
+.app-shell[data-seasonal-theme] .portfolio > #chatbot {
+  position: relative;
+  z-index: 45;
+}
+
+.portfolio .button-primary,
+.portfolio .button-secondary,
+.portfolio .hero-primary,
+.portfolio .hero-secondary {
+  transition-duration: 200ms;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .app-shell.motion-enabled .portfolio .project-carousel-card:hover {
+    translate: 0 -2px;
+    box-shadow: 0 16px 36px rgb(0 0 0 / 18%);
+  }
+}

@@ -79,7 +79,7 @@ const sendMessage = async (suggestion = '') => {
   <div
     class="chatbot fixed bottom-5 right-5 z-50 sm:bottom-7 sm:right-7"
     :data-theme="preferences.theme"
-    :lang="preferences.isKhmer ? 'km' : 'en'"
+    :lang="preferences.language === 'kh' ? 'km' : 'en'"
   >
     <Transition
       enter-active-class="transition duration-200 ease-out"

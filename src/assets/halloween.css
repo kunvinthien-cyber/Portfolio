@@ -1,0 +1,26 @@
+.app-shell[data-seasonal-theme='halloween'] {
+  --seasonal-page: #130b20;
+  --seasonal-surface: #261631;
+  --seasonal-accent: #ff9a42;
+  --seasonal-accent-soft: rgb(255 132 48 / 13%);
+  --seasonal-accent-strong: #e56b25;
+  --seasonal-accent-blue: #c08bff;
+}
+
+html:has(.app-shell[data-seasonal-theme='halloween']) {
+  background: #130b20;
+}
+
+body:has(.app-shell[data-seasonal-theme='halloween']) {
+  background:
+    radial-gradient(ellipse at 72% 28%, rgb(114 40 158 / 26%), transparent 44%),
+    radial-gradient(ellipse at 18% 76%, rgb(180 81 26 / 18%), transparent 40%),
+    linear-gradient(180deg, #130b20, #261631 70%, #110d21);
+  background-attachment: fixed;
+  transition: background-color 650ms ease;
+}
+
+.portfolio[data-seasonal-theme='halloween'] { --seasonal-fx: #b58aff; --seasonal-fx-glow: #b58aff88; }
+
+.portfolio[data-seasonal-theme='halloween'] button:not(.seasonal-option):hover::after,
+.portfolio[data-seasonal-theme='halloween'] a:hover::after { background: radial-gradient(circle,#b58aff 0 2px,transparent 4px); background-size:15px 15px; }

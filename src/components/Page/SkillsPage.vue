@@ -33,10 +33,10 @@ const groups = [
     ],
   },
   {
-    name: 'Backend & data',
+    name: 'Backend',
     skills: [
       {
-        name: 'php',
+        name: 'PHP',
         icon: 'fa-brands fa-php',
         color: 'text-violet-300',
       },
@@ -53,7 +53,7 @@ const groups = [
     ],
   },
   {
-    name: 'Tools & workflow',
+    name: 'Tools',
     skills: [
       {
         name: 'Git',
@@ -66,14 +66,9 @@ const groups = [
         color: 'text-slate-200',
       },
       {
-        name: 'VSCode',
-        icon: 'fa-brands fa-microsoft',
+        name: 'VS Code',
+        icon: 'fa-solid fa-code',
         color: 'text-blue-300',
-      },
-      {
-        name: 'AITools',
-        icon: 'fa-solid fa-robot',
-        color: 'text-purple-300',
       },
     ],
   },

@@ -4,7 +4,12 @@ test('portfolio content and responsive navigation work', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Kun Vinthien', level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Featured Work' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'View My Projects' })).toHaveAttribute('href', '#projects')
+  await expect(page.locator('.hero-eyebrow')).toHaveText('JUNIOR FULL-STACK WEB DEVELOPER')
+  await expect(page.locator('.hero-title')).toContainText('I build full-stack web apps')
+  await expect(page.getByRole('link', { name: 'View My Projects' })).toHaveAttribute(
+    'href',
+    '#projects',
+  )
 
   await page.setViewportSize({ width: 390, height: 844 })
   for (const regionName of ['Skills', 'Featured Work']) {
@@ -56,22 +61,45 @@ test('portfolio content and responsive navigation work', async ({ page }) => {
   await expect(page).toHaveURL(/#projects$/)
   await expect
     .poll(() =>
-      page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+      page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
     )
     .toBe(true)
+})
+
+test('education, skill categories, and Khmer language are complete', async ({ page }) => {
+  await page.goto('/')
+
+  const education = page.locator('#education')
+  await expect(education.locator('.education-entry')).toHaveCount(3)
+  await expect(education).toContainText('Royal University of Phnom Penh')
+  await expect(education).toContainText("Bachelor's Degree in Information Technology")
+  await expect(education).toContainText('Online IT CHONBAT')
+  await expect(education).toContainText('HTML5, CSS3, JavaScript, Vue.js, Tailwind CSS, Bootstrap')
+  await expect(education).toContainText('Udemy')
+
+  const skillGroups = page.locator('#skills .skills-group h3')
+  await expect(skillGroups).toHaveText(['Frontend', 'Backend', 'Tools'])
+
+  await page.getByRole('button', { name: 'Khmer' }).click()
+  await expect(page.locator('.portfolio')).toHaveClass(/font-khmer/)
+  await expect(page.locator('#education')).toContainText('បរិញ្ញាបត្រផ្នែកបច្ចេកវិទ្យាព័ត៌មាន')
+  const renderedText = await page.locator('.portfolio').innerText()
+  expect(/[\u0E00-\u0E7F]/u.test(renderedText)).toBe(false)
 })
 
 test('real project screenshots load with descriptive alt text', async ({ page }) => {
   await page.goto('/')
   const previews = page.locator('.project-artwork-real img')
-  await expect(previews).toHaveCount(3)
+  await expect(previews).toHaveCount(4)
 
   for (const preview of await previews.all()) {
     await preview.scrollIntoViewIfNeeded()
     await expect
       .poll(() => preview.evaluate((image) => image.complete && image.naturalWidth > 0))
       .toBe(true)
-    await expect(preview).toHaveAttribute('alt', /Project preview/)
+    await expect(preview).toHaveAttribute('alt', /project screenshot/i)
   }
 })
 
@@ -101,8 +129,14 @@ test('project cards expose working demo and source links', async ({ page }) => {
 
   for (const [index, links] of expectedLinks.entries()) {
     const projectCard = projectCards.nth(index)
-    await expect(projectCard.getByRole('link', { name: 'Live Demo' })).toHaveAttribute('href', links.demo)
-    await expect(projectCard.getByRole('link', { name: 'Source Code' })).toHaveAttribute('href', links.repo)
+    await expect(projectCard.getByRole('link', { name: 'Live Demo' })).toHaveAttribute(
+      'href',
+      links.demo,
+    )
+    await expect(projectCard.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      links.repo,
+    )
   }
 })
 
@@ -116,7 +150,10 @@ test('scroll reveals update when reduced-motion preference changes', async ({ pa
   await expect(portfolio).not.toHaveClass(/reveal-ready/)
   await expect
     .poll(() =>
-      page.locator('.project-card').first().evaluate((element) => getComputedStyle(element).opacity),
+      page
+        .locator('.project-card')
+        .first()
+        .evaluate((element) => getComputedStyle(element).opacity),
     )
     .toBe('1')
 
@@ -151,7 +188,7 @@ test('motion control enables animations when reduced motion is preferred', async
     .evaluate((marquee) =>
       Boolean(
         marquee.compareDocumentPosition(document.querySelector('#about')) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
+        Node.DOCUMENT_POSITION_FOLLOWING,
       ),
     )
   expect(marqueePrecedesAbout).toBe(true)
@@ -189,15 +226,21 @@ test('about section animates again when scrolling back to it', async ({ page }) 
   const aboutCopy = about.locator('.about-copy')
   await about.scrollIntoViewIfNeeded()
   await expect(about).toHaveClass(/is-visible/)
-  await expect.poll(() => aboutCopy.evaluate((element) => getComputedStyle(element).opacity)).toBe('1')
+  await expect
+    .poll(() => aboutCopy.evaluate((element) => getComputedStyle(element).opacity))
+    .toBe('1')
 
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   await expect(about).not.toHaveClass(/is-visible/)
-  await expect.poll(() => aboutCopy.evaluate((element) => getComputedStyle(element).opacity)).toBe('0')
+  await expect
+    .poll(() => aboutCopy.evaluate((element) => getComputedStyle(element).opacity))
+    .toBe('0')
 
   await about.scrollIntoViewIfNeeded()
   await expect(about).toHaveClass(/is-visible/)
-  await expect.poll(() => aboutCopy.evaluate((element) => getComputedStyle(element).opacity)).toBe('1')
+  await expect
+    .poll(() => aboutCopy.evaluate((element) => getComputedStyle(element).opacity))
+    .toBe('1')
 
   const skills = page.locator('#skills')
   await skills.scrollIntoViewIfNeeded()
@@ -209,7 +252,9 @@ test('about section animates again when scrolling back to it', async ({ page }) 
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.locator('.portfolio')).not.toHaveClass(/reveal-ready/)
-  await expect.poll(() => aboutCopy.evaluate((element) => getComputedStyle(element).opacity)).toBe('1')
+  await expect
+    .poll(() => aboutCopy.evaluate((element) => getComputedStyle(element).opacity))
+    .toBe('1')
 })
 
 test('project cards respond to mouse movement with 3D tilt and glare', async ({ page }) => {
@@ -229,7 +274,9 @@ test('project cards respond to mouse movement with 3D tilt and glare', async ({ 
     .not.toBe('0deg')
   await expect
     .poll(() =>
-      card.evaluate((element) => getComputedStyle(element.querySelector('.project-card-glare')).opacity),
+      card.evaluate(
+        (element) => getComputedStyle(element.querySelector('.project-card-glare')).opacity,
+      ),
     )
     .toBe('0.65')
   await expect
@@ -237,11 +284,16 @@ test('project cards respond to mouse movement with 3D tilt and glare', async ({ 
     .not.toBe('none')
   await expect
     .poll(() =>
-      card.evaluate((element) => getComputedStyle(element.querySelector('.project-card-art')).transform),
+      card.evaluate(
+        (element) => getComputedStyle(element.querySelector('.project-card-art')).transform,
+      ),
     )
     .not.toBe('none')
   await card.getByRole('button', { name: 'Read more' }).click()
-  await expect(card.getByRole('button', { name: 'Show less' })).toHaveAttribute('aria-expanded', 'true')
+  await expect(card.getByRole('button', { name: 'Show less' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  )
   await card.getByRole('button', { name: 'Show less' }).click()
 })
 
@@ -267,7 +319,8 @@ test('desktop project cards stay visible when hovered in the visible stack', asy
   })
   await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), stackStart)
   await expect(section).toHaveClass(/is-visible/)
-  await expect.poll(() => cards.first().evaluate((element) => getComputedStyle(element).opacity))
+  await expect
+    .poll(() => cards.first().evaluate((element) => getComputedStyle(element).opacity))
     .toBe('1')
   await expect(page.locator('.project-carousel')).not.toHaveClass(/is-scrolling/)
   const bounds = await card.boundingBox()
@@ -337,12 +390,16 @@ test('desktop project stack scales with the next card on scroll in either direct
     .toContain('transform')
   await expect
     .poll(() =>
-      firstCard.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--stack-scale'))),
+      firstCard.evaluate((element) =>
+        Number.parseFloat(element.style.getPropertyValue('--stack-scale')),
+      ),
     )
     .toBeGreaterThan(0.95)
   await expect
     .poll(() =>
-      firstCard.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--stack-scale'))),
+      firstCard.evaluate((element) =>
+        Number.parseFloat(element.style.getPropertyValue('--stack-scale')),
+      ),
     )
     .toBeLessThan(1)
   const firstProgress = Number(await progressbar.getAttribute('aria-valuenow'))
@@ -354,7 +411,9 @@ test('desktop project stack scales with the next card on scroll in either direct
   await page.evaluate(() => window.scrollBy({ top: 200, behavior: 'instant' }))
   await expect
     .poll(() =>
-      firstCard.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--stack-scale'))),
+      firstCard.evaluate((element) =>
+        Number.parseFloat(element.style.getPropertyValue('--stack-scale')),
+      ),
     )
     .toBeLessThan(firstScale)
   await expect
@@ -368,7 +427,9 @@ test('desktop project stack scales with the next card on scroll in either direct
   await page.evaluate(() => window.scrollBy({ top: -200, behavior: 'instant' }))
   await expect
     .poll(() =>
-      firstCard.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--stack-scale'))),
+      firstCard.evaluate((element) =>
+        Number.parseFloat(element.style.getPropertyValue('--stack-scale')),
+      ),
     )
     .toBeGreaterThan(deeperScale)
   await expect
@@ -376,17 +437,230 @@ test('desktop project stack scales with the next card on scroll in either direct
     .toBeLessThan(deeperProgress)
 })
 
-test('hero canvas keeps animating with reduced motion enabled', async ({ page }) => {
-  await page.goto('/')
+test('seasonal canvas respects reduced-motion preference', async ({ page }) => {
+  await page.addInitScript(() => {
+    const requestFrame = window.requestAnimationFrame.bind(window)
+    window.__seasonalFrameRequests = 0
+    window.requestAnimationFrame = (callback) => {
+      if (callback.name === 'animate') window.__seasonalFrameRequests += 1
+      return requestFrame(callback)
+    }
+  })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  const canvas = page.locator('.hero-canvas')
+  await page.goto('/')
+  const canvas = page.locator('.seasonal-canvas')
   await expect(canvas).toBeVisible()
+  await expect(canvas).toHaveAttribute('data-seasonal-scene', /.+/)
+  await expect.poll(() => page.evaluate(() => window.__seasonalFrameRequests)).toBe(0)
+})
 
-  const firstFrame = await canvas.screenshot()
-  await page.waitForTimeout(500)
-  const nextFrame = await canvas.screenshot()
+test('Christmas Santa flyby uses the Three.js scene without a video overlay', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('portfolio-seasonal-selection', 'christmas')
+    localStorage.setItem('portfolio-motion', 'on')
+    localStorage.setItem('portfolio-performance-mode', 'full')
+  })
+  await page.goto('/')
 
-  expect(nextFrame).not.toEqual(firstFrame)
+  await expect(page.locator('.seasonal-canvas')).toHaveAttribute('data-seasonal-scene', 'christmas')
+  await expect(page.locator('.santa-flyby-video')).toHaveCount(0)
+  await expect.poll(() => page.locator('.is-delivering').count()).toBeGreaterThan(0)
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(true)
+
+  await page.getByRole('button', { name: /Seasonal theme:/ }).click()
+  await expect(page.getByRole('menuitemradio', { name: 'Default' })).toBeVisible()
+})
+
+test('Christmas Santa flyby stays still when reduced motion is enabled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    localStorage.setItem('portfolio-seasonal-selection', 'christmas')
+    localStorage.setItem('portfolio-motion', 'on')
+  })
+  await page.goto('/')
+  await expect(page.locator('.santa-flyby-video')).toHaveCount(0)
+  await expect(page.locator('.is-delivering')).toHaveCount(0)
+})
+
+test('Christmas landscape stays behind content and keeps hover and Santa controls interactive', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('portfolio-seasonal-selection', 'christmas')
+    localStorage.setItem('portfolio-motion', 'on')
+    window.__santaFlightRequests = 0
+    window.addEventListener('santa-gift-flight', () => {
+      window.__santaFlightRequests += 1
+    })
+  })
+  await page.goto('/')
+
+  const canvas = page.locator('.seasonal-canvas')
+  await expect(canvas).toHaveAttribute('data-seasonal-environment', 'cinematic-winter-village')
+  await expect(canvas).toHaveCSS('pointer-events', 'none')
+  await expect(canvas).toHaveCSS('z-index', '0')
+  await expect(page.locator('.portfolio > main')).toHaveCSS('z-index', '1')
+  await expect(page.locator('.winter-backdrop')).toHaveClass(/three-dimensional-village/)
+  await expect(page.locator('.winter-mountain').first()).toHaveCSS('display', 'none')
+
+  await expect(page.locator('.winter-cloud')).toHaveCount(3)
+  await expect(page.locator('.mountain-snowcap')).toHaveCount(2)
+  await expect(page.locator('.chimney-smoke-puff')).toHaveCount(5)
+  await expect(page.locator('.tree-light')).toHaveCount(14)
+
+  await expect(page.locator('.winter-cursor-snow')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Kun Vinthien' })).toBeVisible()
+
+  const themeButton = page.getByRole('button', { name: /Seasonal theme:/ })
+  const themeButtonBounds = await themeButton.boundingBox()
+  await page.mouse.move(
+    themeButtonBounds.x + themeButtonBounds.width / 2,
+    themeButtonBounds.y + themeButtonBounds.height / 2,
+  )
+  await expect.poll(() => page.locator('.winter-hover-burst i').count()).toBeGreaterThan(0)
+
+  await page.getByRole('button', { name: "Santa's gift flight" }).click()
+  await expect.poll(() => page.evaluate(() => window.__santaFlightRequests)).toBe(1)
+  await expect(page.locator('.santa-flyby-video')).toHaveCount(0)
+  await expect.poll(() => page.locator('.is-delivering').count()).toBeGreaterThan(0)
+})
+
+test('Christmas 3D landscape is not covered by the backdrop layer', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('portfolio-seasonal-selection', 'christmas')
+    localStorage.setItem('portfolio-motion', 'off')
+  })
+  await page.goto('/')
+
+  const canvas = page.locator('.seasonal-canvas')
+  await expect(canvas).toHaveAttribute('data-seasonal-scene', 'christmas')
+  await expect(page.locator('.winter-backdrop')).toHaveCSS(
+    'background-color',
+    'rgba(0, 0, 0, 0)',
+  )
+})
+
+test('Christmas gift flight can be triggered without a video overlay', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('portfolio-seasonal-selection', 'christmas')
+    localStorage.setItem('portfolio-motion', 'on')
+    window.__santaFlightRequests = 0
+    window.addEventListener('santa-gift-flight', () => {
+      window.__santaFlightRequests += 1
+    })
+  })
+  await page.goto('/')
+  await expect(page.locator('.seasonal-canvas')).toHaveAttribute('data-seasonal-scene', 'christmas')
+  await expect.poll(() => page.locator('.is-delivering').count()).toBeGreaterThan(0)
+  await page.getByRole('button', { name: "Santa's gift flight" }).click()
+  await expect.poll(() => page.evaluate(() => window.__santaFlightRequests)).toBe(1)
+  await expect(page.locator('.santa-flyby-video')).toHaveCount(0)
+})
+
+test('seasonal scenes switch, persist, and remain interactive', async ({ page }) => {
+  const runtimeErrors = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') runtimeErrors.push(message.text())
+  })
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seasonal-e2e-started') !== 'true') {
+      localStorage.setItem('portfolio-seasonal-selection', 'default')
+      sessionStorage.setItem('seasonal-e2e-started', 'true')
+    }
+  })
+  await page.goto('/')
+  const themeButton = page.getByRole('button', { name: /Seasonal theme:/ })
+  await themeButton.click()
+
+  const canvas = page.locator('.seasonal-canvas')
+  const themes = [
+    ['Default', 'default'],
+    ['Christmas', 'christmas'],
+    ['New Year', 'newyear'],
+    ["Valentine's Day", 'valentines'],
+    ['Halloween', 'halloween'],
+    ['Spring', 'spring'],
+  ]
+
+  for (const [index, [label, theme]] of themes.entries()) {
+    if (index > 0) await themeButton.click()
+    await page.getByRole('menuitemradio', { name: label }).click()
+    await expect(page.locator('.app-shell')).toHaveAttribute('data-seasonal-theme', theme)
+    await expect
+      .poll(
+        async () => ({
+          scene: await canvas.getAttribute('data-seasonal-scene'),
+          errors: runtimeErrors,
+        }),
+        { timeout: 20000 },
+      )
+      .toEqual({ scene: theme, errors: [] })
+    await expect(canvas).toHaveCSS('pointer-events', 'none')
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        ),
+      )
+      .toBe(true)
+  }
+
+  await themeButton.click()
+  await page.getByRole('menuitemradio', { name: 'Reduced effects' }).click()
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('portfolio-performance-mode')))
+    .toBe('reduced')
+  await page.reload()
+  await expect(page.locator('.app-shell')).toHaveAttribute('data-seasonal-theme', 'spring')
+  await expect(canvas).toHaveAttribute('data-seasonal-scene', 'spring')
+
+  await page.getByRole('button', { name: /Seasonal theme:/ }).click()
+  await page.getByRole('menuitemradio', { name: 'Auto seasonal' }).click()
+  const automaticTheme = await page.evaluate(() => {
+    const month = new Date().getMonth()
+    const day = new Date().getDate()
+    if ((month === 11 && day <= 25) || (month === 0 && day <= 2)) {
+      return month === 11 ? 'christmas' : 'newyear'
+    }
+    if (month === 11 && day >= 26) return 'newyear'
+    if (month === 1 && day <= 14) return 'valentines'
+    if (month >= 2 && month <= 4) return 'spring'
+    if (month === 9) return 'halloween'
+    return 'default'
+  })
+  await expect(page.locator('.app-shell')).toHaveAttribute('data-seasonal-theme', automaticTheme)
+})
+
+test('seasonal controls remain interactive on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('button', { name: /Seasonal theme:/ }).click()
+  await page.getByRole('menuitemradio', { name: "Valentine's Day" }).click()
+  await expect(page.locator('.app-shell')).toHaveAttribute('data-seasonal-theme', 'valentines')
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(true)
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await page.getByRole('button', { name: 'Open navigation menu' }).click()
+  await page
+    .getByRole('navigation', { name: 'Mobile navigation' })
+    .getByRole('link', { name: 'About' })
+    .click()
+  await expect(page).toHaveURL(/#about$/)
 })
 
 test('responsive layouts stay within viewport and preserve their expected card layouts', async ({
@@ -427,7 +701,9 @@ test('responsive layouts stay within viewport and preserve their expected card l
     await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible()
     await expect
       .poll(() =>
-        page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+        page.evaluate(
+          () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        ),
       )
       .toBe(true)
     await page.keyboard.press('Escape')
@@ -477,9 +753,8 @@ test('responsive layouts stay within viewport and preserve their expected card l
         viewportWidth: document.documentElement.clientWidth,
         sectionWidth: shell.width,
         projectCardPosition: getComputedStyle(projectCard).position,
-        centered: Math.abs(
-          shell.left + shell.width / 2 - document.documentElement.clientWidth / 2,
-        ) < 2,
+        centered:
+          Math.abs(shell.left + shell.width / 2 - document.documentElement.clientWidth / 2) < 2,
       }
     })
 
@@ -497,10 +772,13 @@ test('language and theme switches preserve readable responsive content', async (
   await page.getByRole('button', { name: 'Open navigation menu' }).click()
   const mobileNavigation = page.locator('#mobile-navigation')
   await mobileNavigation.getByRole('button', { name: 'Khmer' }).click()
-  const darkTheme = await page.locator('.project-card').first().evaluate((element) => ({
-    background: getComputedStyle(element).backgroundColor,
-    heading: getComputedStyle(document.querySelector('.section-title')).color,
-  }))
+  const darkTheme = await page
+    .locator('.project-card')
+    .first()
+    .evaluate((element) => ({
+      background: getComputedStyle(element).backgroundColor,
+      heading: getComputedStyle(document.querySelector('.section-title')).color,
+    }))
 
   await expect(page.locator('.portfolio')).toHaveAttribute('lang', 'km')
   await expect(page.locator('.portfolio')).toHaveClass(/font-khmer/)
@@ -518,18 +796,24 @@ test('language and theme switches preserve readable responsive content', async (
 
   await mobileNavigation.getByRole('button', { name: 'រូបរាង: light' }).click()
   await expect(page.locator('.portfolio')).toHaveAttribute('data-theme', 'light')
-  const lightPage = await page.locator('.portfolio').evaluate((element) =>
-    getComputedStyle(element).getPropertyValue('--page').trim(),
-  )
+  const lightPage = await page
+    .locator('.portfolio')
+    .evaluate((element) => getComputedStyle(element).getPropertyValue('--page').trim())
   await expect
     .poll(() =>
-      page.locator('.project-card').first().evaluate((element) => getComputedStyle(element).backgroundColor),
+      page
+        .locator('.project-card')
+        .first()
+        .evaluate((element) => getComputedStyle(element).backgroundColor),
     )
     .toBe('rgba(255, 255, 255, 0.78)')
-  const lightTheme = await page.locator('.project-card').first().evaluate((element) => ({
-    background: getComputedStyle(element).backgroundColor,
-    heading: getComputedStyle(document.querySelector('.section-title')).color,
-  }))
+  const lightTheme = await page
+    .locator('.project-card')
+    .first()
+    .evaluate((element) => ({
+      background: getComputedStyle(element).backgroundColor,
+      heading: getComputedStyle(document.querySelector('.section-title')).color,
+    }))
   expect(lightPage).toBe('#f4f7fb')
   expect(lightTheme.background).not.toBe(darkTheme.background)
   expect(lightTheme.heading).not.toBe(darkTheme.heading)
@@ -575,7 +859,9 @@ test('direct contact route renders translated content without Vue warnings', asy
   })
 
   await page.goto('/contact')
-  await expect(page.getByRole('heading', { name: "Let's build something useful together." })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: "Let's build something useful together." }),
+  ).toBeVisible()
   await expect(page.getByRole('link', { name: 'kunvinthien@gmail.com' })).toHaveAttribute(
     'href',
     'mailto:kunvinthien@gmail.com',
@@ -584,7 +870,5 @@ test('direct contact route renders translated content without Vue warnings', asy
 
   await page.addInitScript(() => localStorage.setItem('portfolio-language', 'kh'))
   await page.goto('/contact')
-  await expect(
-    page.getByRole('heading', { name: /ចូរយើងបង្កើតអ្វីដែលមានប្រយោជន៍/ }),
-  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: /តោះបង្កើតអ្វីដែលមានប្រយោជន៍/ })).toBeVisible()
 })

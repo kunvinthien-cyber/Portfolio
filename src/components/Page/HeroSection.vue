@@ -1,8 +1,12 @@
 ﻿<script setup>
 import { ArrowRight, Download, Mail } from 'lucide-vue-next'
 import Homepage from '@/components/Page/Homepage.vue'
+import ChristmasCountdown from '@/components/ChristmasCountdown.vue'
+import ChristmasGift from '@/components/ChristmasGift.vue'
 import profileImage from '@/assets/IMG/image.png'
+import { usePreferencesStore } from '@/stores/preferences'
 
+const preferences = usePreferencesStore()
 const props = defineProps({
   t: { type: Object, required: true },
 })
@@ -47,10 +51,18 @@ const emit = defineEmits(['motion-change'])
             <Mail :size="17" aria-hidden="true" />
             {{ props.t.contactMe }}
           </a>
-          <a href="/Vinthien-CV.pdf" download class="hero-secondary">
+          <a href="/Kun_Vinthien_CV.pdf" download class="hero-secondary">
             <Download :size="17" aria-hidden="true" />
             {{ props.t.downloadCv }}
           </a>
+        </div>
+
+        <div
+          v-if="preferences.seasonalTheme === 'christmas'"
+          class="mt-5 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+        >
+          <ChristmasCountdown />
+          <ChristmasGift />
         </div>
 
         <div class="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-slate-400 lg:justify-start">

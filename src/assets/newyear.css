@@ -1,0 +1,26 @@
+.app-shell[data-seasonal-theme='newyear'] {
+  --seasonal-page: #080b24;
+  --seasonal-surface: #171633;
+  --seasonal-accent: #ffd166;
+  --seasonal-accent-soft: rgb(255 209 102 / 13%);
+  --seasonal-accent-strong: #e4a927;
+  --seasonal-accent-blue: #ff6baa;
+}
+
+html:has(.app-shell[data-seasonal-theme='newyear']) {
+  background: #080b24;
+}
+
+body:has(.app-shell[data-seasonal-theme='newyear']) {
+  background:
+    radial-gradient(ellipse at 74% 22%, rgb(167 54 154 / 27%), transparent 42%),
+    radial-gradient(ellipse at 21% 68%, rgb(62 68 164 / 23%), transparent 45%),
+    linear-gradient(180deg, #080b24, #171331 72%, #0c112d);
+  background-attachment: fixed;
+  transition: background-color 650ms ease;
+}
+
+.portfolio[data-seasonal-theme='newyear'] { --seasonal-fx: #ffd166; --seasonal-fx-glow: #ffd16688; }
+
+.portfolio[data-seasonal-theme='newyear'] button:not(.seasonal-option):hover::after,
+.portfolio[data-seasonal-theme='newyear'] a:hover::after { background: radial-gradient(circle,#ffe8a3 0 2px,transparent 3px); background-size:13px 13px; }

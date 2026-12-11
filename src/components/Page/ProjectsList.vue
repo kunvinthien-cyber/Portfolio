@@ -69,7 +69,7 @@ const updateCardTilt = () => {
 }
 
 const updateDesktopStack = () => {
-  desktopStack.value = window.matchMedia('(min-width: 1100px)').matches
+  desktopStack.value = window.matchMedia('(min-width: 1600px)').matches
 }
 
 const updateStackDepth = () => {
@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
 
     <div
       ref="projectTrack"
-      class="project-carousel mobile-card-track grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8"
+      class="project-carousel mobile-card-track mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
       role="region"
       :aria-label="props.t.featuredWork"
       tabindex="0"
@@ -237,7 +237,7 @@ onBeforeUnmount(() => {
         @pointerleave="resetCardTilt(index)"
       >
         <div class="project-card-glare" aria-hidden="true"></div>
-        <div class="project-card-art h-48 overflow-hidden border-b border-white/10 sm:h-52">
+        <div class="project-card-art h-40 overflow-hidden border-b border-white/10 sm:h-44">
           <ProjectArtwork
             :project="project"
             :index="index"
@@ -247,7 +247,7 @@ onBeforeUnmount(() => {
           />
         </div>
 
-        <div class="project-card-content flex min-w-0 flex-col p-5 sm:p-6">
+        <div class="project-card-content flex min-w-0 flex-col p-4 sm:p-5">
           <p class="mb-2 font-mono text-xs font-semibold tracking-[0.12em] text-cyan-200">
             {{ props.t.projectLabel }} {{ String(index + 1).padStart(2, '0') }}
           </p>
@@ -291,25 +291,32 @@ onBeforeUnmount(() => {
 
           <div class="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-2">
             <a
-              :href="project.link"
+              v-if="project.liveUrl"
+              :href="project.liveUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="btn-3d inline-flex min-h-10 w-fit items-center gap-2 whitespace-nowrap rounded-full border border-white/15 px-2 py-2 text-sm font-semibold text-slate-100 transition-colors hover:border-cyan-200/40 hover:bg-cyan-200/10 hover:text-cyan-100 sm:px-4"
             >
-              {{ props.t.openProject }}
+              Live Demo
               <i
                 class="project-external-arrow fa-solid fa-arrow-up-right-from-square text-xs"
                 aria-hidden="true"
               ></i>
             </a>
+            <span
+              v-if="project.name === 'Khmer POS System'"
+              class="basis-full text-xs text-slate-400"
+            >
+              (may take ~30s to wake up)
+            </span>
             <a
-              v-if="project.repo"
-              :href="project.repo"
+              v-if="project.githubUrl"
+              :href="project.githubUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="btn-3d inline-flex min-h-10 w-fit items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-2 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-cyan-200/30 hover:bg-cyan-200/10 hover:text-cyan-100 sm:px-4"
             >
-              {{ props.t.sourceCode }}
+              GitHub
               <i class="fa-brands fa-github text-xs" aria-hidden="true"></i>
             </a>
           </div>

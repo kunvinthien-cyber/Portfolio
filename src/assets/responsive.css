@@ -1,0 +1,334 @@
+@media (hover: none) {
+  .portfolio a,
+  .portfolio button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio:not(.motion-enabled) .hero-portrait > div:first-child,
+  .portfolio:not(.motion-enabled) .hero-content > * {
+    animation: none !important;
+  }
+
+  .portfolio:not(.motion-enabled) .portrait-orbit {
+    animation: none !important;
+  }
+
+  .portfolio:not(.motion-enabled) .portrait-pet {
+    animation: none !important;
+    transform: translate(-50%, -50%);
+  }
+
+  .portfolio:not(.motion-enabled) .portrait-pet .pet-body,
+  .portfolio:not(.motion-enabled) .portrait-pet .pet-legs,
+  .portfolio:not(.motion-enabled) .portrait-pet .pet-tail {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-shell {
+    width: min(100% - 1.5rem, 72rem);
+  }
+
+  .portfolio button[aria-controls='mobile-navigation'] {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  #mobile-navigation .preference-button,
+  #mobile-navigation .theme-toggle {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  .reveal-ready .timeline-item:nth-child(even),
+  .reveal-ready .is-visible .timeline-item:nth-child(even) {
+    transform: translateY(0);
+  }
+
+  .project-artwork-compact .art-caption {
+    font-size: 0.46rem;
+  }
+
+  .project-artwork-compact .art-window,
+  .project-artwork-compact .art-terminal,
+  .project-artwork-compact .team-board,
+  .project-artwork-compact .portfolio-window {
+    width: 78%;
+  }
+}
+
+@media (min-width: 640px) {
+  .skills-carousel-card {
+    flex-basis: min(48%, 26rem);
+  }
+
+  .project-carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .project-carousel-card {
+    flex: initial;
+  }
+}
+
+@media (min-width: 768px) {
+  .project-carousel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .skills-carousel-card {
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .skills-carousel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .skills-group .skills-carousel-card {
+    flex: initial;
+  }
+}
+
+@media (min-width: 1600px) {
+  .project-carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    overflow: visible;
+    padding: 1.5rem 1rem 5rem;
+    perspective: 1400px;
+    scroll-snap-type: none;
+  }
+
+  .project-carousel-card {
+    position: sticky;
+    top: calc(5.5rem + var(--stack-index) * 1.5rem);
+    z-index: var(--stack-layer);
+    width: min(100%, 36rem);
+    max-width: 36rem;
+    margin-inline: auto;
+    scroll-snap-align: none;
+  }
+
+  .project-heading-aside {
+    display: flex;
+    max-width: 32rem;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.9rem;
+  }
+
+  .project-progress {
+    display: flex;
+    width: 12rem;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+  }
+
+  .project-progress-current {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .project-progress-track {
+    position: relative;
+    display: block;
+    height: 2px;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 18%, transparent);
+  }
+
+  .project-progress-track > span {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--accent);
+    transform-origin: left center;
+    transition: transform 140ms linear;
+  }
+
+  .project-progress-total {
+    color: var(--text-muted);
+  }
+
+  .project-carousel-card.glass-panel-3d.is-stack-positioned {
+    transition:
+      transform 140ms cubic-bezier(0.2, 0.75, 0.3, 1),
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      background-color 300ms ease;
+  }
+
+  .project-carousel.is-scrolling .project-carousel-card.glass-panel-3d.is-stack-positioned {
+    transition:
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      background-color 300ms ease;
+  }
+
+  .project-card-art {
+    height: 16rem;
+  }
+
+  .portfolio .project-carousel-card.is-stack-positioned {
+    transform: perspective(1400px) translateY(var(--stack-depth-y, 0px))
+      rotateX(calc(var(--card-rotate-x, 0deg) + var(--stack-depth-rotate, 0deg)))
+      rotateY(var(--card-rotate-y, 0deg)) scale(var(--stack-scale, 1));
+    transform-style: preserve-3d;
+  }
+
+  .portfolio.reveal-ready .project-carousel-card.is-stack-positioned {
+    transform: perspective(1400px) translateY(var(--stack-depth-y, 0px))
+      rotateX(calc(var(--card-rotate-x, 0deg) + var(--stack-depth-rotate, 0deg)))
+      rotateY(var(--card-rotate-y, 0deg)) scale(var(--stack-scale, 1)) translateY(12px);
+  }
+
+  .portfolio.reveal-ready .project-carousel-card.is-stack-positioned.is-visible {
+    transform: perspective(1400px) translateY(var(--stack-depth-y, 0px))
+      rotateX(calc(var(--card-rotate-x, 0deg) + var(--stack-depth-rotate, 0deg)))
+      rotateY(var(--card-rotate-y, 0deg)) scale(var(--stack-scale, 1)) translateY(0);
+  }
+
+  .portfolio .project-carousel-card.is-stack-positioned:hover {
+    transform: perspective(1400px) translateY(calc(var(--stack-depth-y, 0px) - 4px))
+      rotateX(calc(var(--card-rotate-x, 0deg) + var(--stack-depth-rotate, 0deg)))
+      rotateY(var(--card-rotate-y, 0deg)) scale(var(--stack-scale, 1));
+  }
+
+  .portfolio.reveal-ready .project-carousel-card.is-stack-positioned.is-visible:hover {
+    transform: perspective(1400px) translateY(calc(var(--stack-depth-y, 0px) - 4px))
+      rotateX(calc(var(--card-rotate-x, 0deg) + var(--stack-depth-rotate, 0deg)))
+      rotateY(var(--card-rotate-y, 0deg)) scale(var(--stack-scale, 1));
+  }
+}
+
+@media (max-width: 360px) {
+  .portfolio header {
+    min-height: 3.5rem;
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
+  }
+
+  .portfolio header > a:first-child {
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+  }
+
+  .portfolio header > div {
+    gap: 0.25rem;
+  }
+
+  .portfolio .preference-button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.45rem;
+    font-size: 0.68rem;
+  }
+
+  .portfolio .theme-toggle,
+  .portfolio button[aria-controls='mobile-navigation'] {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  .portfolio button[aria-controls='mobile-navigation'] {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(:has(.app-shell.motion-enabled)) {
+    scroll-behavior: auto !important;
+  }
+
+  html:not(:has(.app-shell.motion-enabled)) *,
+  html:not(:has(.app-shell.motion-enabled)) *::before,
+  html:not(:has(.app-shell.motion-enabled)) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html:not(:has(.app-shell.motion-enabled)) .portfolio.reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html:not(:has(.app-shell.motion-enabled)) .portfolio.reveal-ready main > .reveal {
+    filter: none;
+  }
+
+  html:not(:has(.app-shell.motion-enabled)) .portfolio.reveal-ready .skill-item,
+  html:not(:has(.app-shell.motion-enabled)) .portfolio.reveal-ready .timeline-item,
+  html:not(:has(.app-shell.motion-enabled)) .portfolio.reveal-ready .skills-group {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html:not(:has(.app-shell.motion-enabled)) #home .hero-scroll-motion {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  html:not(:has(.app-shell.motion-enabled)) .scroll-progress {
+    transition: none;
+  }
+
+  html:not(:has(.app-shell.motion-enabled)) .seasonal-canvas {
+    transition: none;
+  }
+
+  .portfolio .project-3d-card {
+    transition:
+      transform 280ms var(--motion-ease),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .project-card-art,
+  .project-card-content > p,
+  .project-card-content > h3 {
+    transition: transform 280ms var(--motion-ease);
+  }
+
+  .project-card-glare {
+    transition: opacity 180ms ease;
+  }
+
+  .btn-3d {
+    transition:
+      transform 180ms var(--motion-ease),
+      box-shadow 180ms ease;
+  }
+}

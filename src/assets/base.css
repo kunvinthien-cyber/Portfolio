@@ -1,11 +1,11 @@
 :root {
-  --font-latin: Inter, Geist, "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-khmer: "Kantumruy Pro", "Noto Sans Khmer", "Khmer OS System", "Khmer OS", sans-serif;
   font-family: var(--font-latin);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: var(--text);
+  background: var(--page);
 }
 
 *,
@@ -21,8 +21,26 @@ textarea {
   font-family: var(--font-latin);
 }
 
+html {
+  width: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background: var(--page);
+}
+
 body {
   min-width: 0;
   min-height: 100vh;
   margin: 0;
+  width: 100%;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 16% 18%, var(--ambient-glow), transparent 44%),
+    radial-gradient(ellipse at 86% 78%, rgb(99 102 241 / 10%), transparent 48%),
+    radial-gradient(ellipse at 50% -20%, rgb(30 64 175 / 18%), transparent 55%), var(--page);
+  background-attachment: fixed;
+  line-height: 1.65;
+  transition:
+    background-color 500ms ease,
+    color 500ms ease;
 }

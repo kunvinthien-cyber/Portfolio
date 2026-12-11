@@ -1,0 +1,22 @@
+:root {
+
+  --font-latin: Inter, Geist, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-khmer: 'Kantumruy Pro', 'Noto Sans Khmer', 'Khmer OS System', 'Khmer OS', sans-serif;
+  --page: #080b12;
+  --surface: #0f1520;
+  --surface-raised: #141c29;
+  --border: rgb(148 163 184 / 16%);
+  --text: #e2e8f0;
+  --text-muted: #a3afbf;
+  --accent: #67e8f9;
+  --accent-soft: rgb(103 232 249 / 9%);
+  --accent-strong: #0891b2;
+  --accent-blue: #60a5fa;
+  --nav-bg: rgb(2 6 23 / 88%);
+  --border-glow: rgb(103 232 249 / 28%);
+  --glass-surface: rgb(15 21 32 / 78%);
+  --ambient-glow: rgb(34 211 238 / 9%);
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 180ms;
+  --motion-reveal: 560ms
+}

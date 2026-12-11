@@ -4,8 +4,8 @@ const props = defineProps({ t: { type: Object, required: true } })
 const experiences = [
   {
     period: '2023 - Present',
-    tags: ['Vue.js', 'Tailwind CSS', 'JavaScript', 'REST API'],
-    icon: 'fa-laptop-code',
+    tags: ['Communication', 'Problem Solving', 'Teamwork', 'Customer Service'],
+    icon: 'fa-store',
     active: true,
   },
   {

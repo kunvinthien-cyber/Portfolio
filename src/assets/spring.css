@@ -1,0 +1,26 @@
+.app-shell[data-seasonal-theme='spring'] {
+  --seasonal-page: #0c1a19;
+  --seasonal-surface: #152b28;
+  --seasonal-accent: #f9aeca;
+  --seasonal-accent-soft: rgb(249 174 202 / 13%);
+  --seasonal-accent-strong: #db82a5;
+  --seasonal-accent-blue: #a4d6aa;
+}
+
+html:has(.app-shell[data-seasonal-theme='spring']) {
+  background: #0c1a19;
+}
+
+body:has(.app-shell[data-seasonal-theme='spring']) {
+  background:
+    radial-gradient(ellipse at 75% 26%, rgb(190 97 142 / 20%), transparent 43%),
+    radial-gradient(ellipse at 15% 72%, rgb(69 139 99 / 22%), transparent 43%),
+    linear-gradient(180deg, #0c1a19, #152b28 70%, #101f1c);
+  background-attachment: fixed;
+  transition: background-color 650ms ease;
+}
+
+.portfolio[data-seasonal-theme='spring'] { --seasonal-fx: #ffb9d5; --seasonal-fx-glow: #ffb9d588; }
+
+.portfolio[data-seasonal-theme='spring'] button:not(.seasonal-option):hover::after,
+.portfolio[data-seasonal-theme='spring'] a:hover::after { background: radial-gradient(circle,#ffb9d5 0 3px,transparent 4px); background-size:18px 18px; }
