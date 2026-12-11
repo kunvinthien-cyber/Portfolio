@@ -17,7 +17,7 @@ const props = defineProps({ t: { type: Object, required: true } })
         class="timeline-item education-entry relative grid gap-3 border-b border-white/10 pb-6 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:pb-7"
       >
         <div class="flex items-center gap-3 sm:justify-end sm:gap-0">
-          <span class="timeline-marker h-2.5 w-2.5 rounded-full border-2 sm:absolute sm:left-[5.15rem]"></span>
+          <!-- <span class="timeline-marker h-2.5 w-2.5 rounded-full border-2 sm:absolute sm:left-[5.15rem]"></span> -->
           <p class="timeline-date-badge rounded-full border px-3 py-1 text-sm font-semibold sm:mr-8">
             {{ item.period }}
           </p>

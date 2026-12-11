@@ -10,7 +10,7 @@ import ContactPage from '@/components/Page/ContactPage.vue'
 import SeasonalCanvas from '@/components/SeasonalCanvas.vue'
 import SeasonalEnvironment from '@/components/SeasonalEnvironment.vue'
 import SeasonalExperience from '@/components/SeasonalExperience.vue'
-import SantaFlybyFallback from '@/components/SantaFlybyFallback.vue'
+import SantaFlybyVideo from '@/components/SantaFlybyVideo.vue'
 import ChatBot from '@/components/ChatBot.vue'
 import { usePreferencesStore } from '@/stores/preferences'
 import { translations } from '@/data/translations'
@@ -190,7 +190,7 @@ onBeforeUnmount(() => {
   >
     <SeasonalEnvironment v-if="preferences.seasonalTheme !== 'christmas'" />
     <SeasonalExperience :santa-flyby-state="santaFlybyState" />
-    <SeasonalCanvas :santa-flyby-state="santaFlybyState" />
+    <SeasonalCanvas />
     <div
       v-if="preferences.seasonalTheme === 'christmas'"
       class="christmas-stars-overlay"
@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
         @animationend="handleShootingStarEnd(index, $event)"
       ></i>
     </div>
-    <SantaFlybyFallback @state-change="santaFlybyState = $event" />
+    <SantaFlybyVideo @state-change="santaFlybyState = $event" />
     <div
       class="scroll-progress"
       aria-hidden="true"

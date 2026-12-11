@@ -1,147 +1,3 @@
-function N(e, n, o, r = 0.035) {
-  const l = new e.CatmullRomCurve3(n.map(([a, s, h = 0]) => new e.Vector3(a, s, h)))
-  return new e.Mesh(new e.TubeGeometry(l, 32, r, 6, !1), o)
-}
-function Me(e, n) {
-  const o = new e.Group(),
-    r = new e.Mesh(new e.SphereGeometry(0.42, 16, 12), n.brown)
-  ;(r.scale.set(1.35, 0.72, 0.72), (r.position.y = 0.26), o.add(r))
-  const l = new e.Mesh(new e.CylinderGeometry(0.12, 0.21, 0.66, 12), n.brown)
-  ;(l.position.set(0.42, 0.59, 0), (l.rotation.z = -0.43), o.add(l))
-  const a = new e.Mesh(new e.SphereGeometry(0.2, 14, 10), n.tan)
-  ;(a.scale.set(1.05, 0.82, 0.85), a.position.set(0.68, 0.86, 0), o.add(a))
-  const s = new e.Mesh(new e.SphereGeometry(0.105, 12, 8), n.tan)
-  ;(s.scale.set(1.3, 0.72, 0.8), s.position.set(0.83, 0.78, 0), o.add(s))
-  const h = n.antler
-  o.add(
-    N(
-      e,
-      [
-        [0.59, 0.97, 0],
-        [0.53, 1.2, 0],
-        [0.39, 1.29, 0],
-      ],
-      h,
-      0.025,
-    ),
-    N(
-      e,
-      [
-        [0.53, 1.16, 0],
-        [0.63, 1.31, 0],
-      ],
-      h,
-      0.021,
-    ),
-    N(
-      e,
-      [
-        [0.74, 0.99, 0],
-        [0.82, 1.2, 0],
-        [0.96, 1.27, 0],
-      ],
-      h,
-      0.025,
-    ),
-    N(
-      e,
-      [
-        [0.82, 1.16, 0],
-        [0.72, 1.31, 0],
-      ],
-      h,
-      0.021,
-    ),
-  )
-  for (const f of [-0.3, 0.42])
-    for (const M of [-0.16, 0.16]) {
-      const W = new e.Mesh(new e.CylinderGeometry(0.055, 0.035, 0.46, 8), n.brown)
-      ;(W.position.set(f, -0.06, M), (W.rotation.z = f > 0 ? -0.1 : 0.12), o.add(W))
-    }
-  const b = new e.Mesh(new e.SphereGeometry(0.09, 12, 10), n.gold)
-  return (b.position.set(0.38, 0.48, 0.12), o.add(b), o)
-}
-function Ae(e, n) {
-  const o = new e.Group(),
-    r = new e.Shape()
-  ;(r.moveTo(-1.45, -0.05),
-    r.quadraticCurveTo(-0.75, -0.38, 0.55, -0.22),
-    r.quadraticCurveTo(1.25, -0.12, 1.42, 0.2),
-    r.lineTo(1.23, 0.57),
-    r.quadraticCurveTo(0.3, 0.23, -0.75, 0.42),
-    r.lineTo(-1.3, 0.26),
-    r.closePath())
-  const l = new e.ExtrudeGeometry(r, {
-    depth: 0.62,
-    bevelEnabled: !0,
-    bevelSegments: 3,
-    bevelSize: 0.07,
-    bevelThickness: 0.06,
-  })
-  ;(l.translate(0, 0, -0.31), o.add(new e.Mesh(l, n.red)))
-  const a = new e.Mesh(new e.BoxGeometry(1.15, 0.17, 0.48), n.darkRed)
-  ;(a.position.set(-0.03, 0.33, 0),
-    o.add(a),
-    o.add(
-      N(
-        e,
-        [
-          [-1.6, -0.45, 0.26],
-          [-1.25, -0.68, 0.26],
-          [0.7, -0.68, 0.26],
-          [1.32, -0.33, 0.26],
-        ],
-        n.gold,
-        0.045,
-      ),
-      N(
-        e,
-        [
-          [-1.6, -0.45, -0.26],
-          [-1.25, -0.68, -0.26],
-          [0.7, -0.68, -0.26],
-          [1.32, -0.33, -0.26],
-        ],
-        n.gold,
-        0.045,
-      ),
-      N(
-        e,
-        [
-          [-1.3, 0.25, 0],
-          [-1.5, 0.65, 0],
-          [-1.25, 0.92, 0],
-        ],
-        n.gold,
-        0.035,
-      ),
-    ))
-  const s = new e.Mesh(new e.SphereGeometry(0.48, 18, 14), n.red)
-  ;(s.scale.set(0.8, 1.18, 0.85), s.position.set(-0.42, 0.7, 0), o.add(s))
-  const h = new e.Mesh(new e.SphereGeometry(0.28, 16, 12), n.skin)
-  ;(h.position.set(-0.39, 1.32, 0), o.add(h))
-  const b = new e.Mesh(new e.SphereGeometry(0.26, 16, 12), n.white)
-  ;(b.scale.set(0.92, 0.84, 0.9), b.position.set(-0.38, 1.15, 0.04), o.add(b))
-  const f = new e.Mesh(new e.ConeGeometry(0.25, 0.58, 16), n.red)
-  ;(f.position.set(-0.43, 1.72, 0), (f.rotation.z = -0.18), o.add(f))
-  const M = new e.Mesh(new e.TorusGeometry(0.22, 0.06, 8, 18), n.white)
-  ;(M.position.set(-0.43, 1.49, 0), (M.rotation.x = Math.PI / 2), o.add(M))
-  const W = new e.Mesh(new e.SphereGeometry(0.075, 10, 8), n.white)
-  ;(W.position.set(-0.48, 2.01, 0), o.add(W))
-  const L = new e.Mesh(new e.BoxGeometry(0.54, 0.11, 0.72), n.gold)
-  ;(L.position.set(-0.42, 0.53, 0), o.add(L))
-  const D = N(
-    e,
-    [
-      [0.5, 0.25, 0],
-      [1.2, 0.18, 0],
-      [1.78, 0.5, 0],
-    ],
-    n.gold,
-    0.018,
-  )
-  return (o.add(D), o)
-}
 function Be(e, n, o) {
   const r = Pe((o - e) / (n - e))
   return r * r * (3 - 2 * r)
@@ -791,82 +647,10 @@ function We(e, n) {
     },
   }
 }
-function Le(e, { quality: n, santaFlybyState: o = 'idle' }) {
+function Le(e, { quality: n }) {
   const r = new e.Group(),
-    l = {
-      red: new e.MeshStandardMaterial({ color: 13048118, roughness: 0.34, metalness: 0.22 }),
-      darkRed: new e.MeshStandardMaterial({ color: 8196133, roughness: 0.48 }),
-      brown: new e.MeshStandardMaterial({ color: 7684897, roughness: 0.62 }),
-      tan: new e.MeshStandardMaterial({ color: 12945995, roughness: 0.52 }),
-      skin: new e.MeshStandardMaterial({ color: 16763281, roughness: 0.6 }),
-      antler: new e.MeshStandardMaterial({ color: 15321225, roughness: 0.58 }),
-      gold: new e.MeshStandardMaterial({
-        color: 16765551,
-        emissive: 12679699,
-        emissiveIntensity: 0.38,
-        metalness: 0.72,
-        roughness: 0.26,
-      }),
-      white: new e.MeshStandardMaterial({ color: 16775402, roughness: 0.82 }),
-      giftRed: new e.MeshStandardMaterial({ color: 14165826, roughness: 0.38 }),
-      giftBlue: new e.MeshStandardMaterial({ color: 3704536, roughness: 0.4 }),
-    },
     a = We(e, n)
   r.add(a.group)
-  const s = new e.Group(),
-    h = Ae(e, l)
-  s.add(h)
-  const b = Me(e, l)
-  b.position.set(1.85, 0.14, 0.05)
-  const f = Me(e, l)
-  ;(f.scale.setScalar(0.78), f.position.set(3, -0.03, -0.2), s.add(b, f))
-  const M = []
-  for (let c = 0; c < 4; c += 1) {
-    const B = new e.Group(),
-      F = 0.2 + (c % 2) * 0.06,
-      U = new e.Mesh(new e.BoxGeometry(F, F, F), c % 2 ? l.giftBlue : l.giftRed),
-      S = new e.Mesh(new e.BoxGeometry(F * 0.2, F * 1.03, F * 1.03), l.gold)
-    ;(B.add(U, S), B.position.set(-0.8 - c * 0.37, -0.55, 0.4 - (c % 2) * 0.3), s.add(B), M.push(B))
-  }
-  const W = new e.MeshBasicMaterial({
-    color: 16766328,
-    transparent: !0,
-    opacity: 0.38,
-    blending: e.AdditiveBlending,
-  })
-  s.add(
-    N(
-      e,
-      [
-        [-4.1, 0.18, -0.1],
-        [-3.35, 0.42, -0.1],
-        [-2.7, 0.25, -0.1],
-        [-2.15, 0.46, -0.1],
-      ],
-      W,
-      0.06,
-    ),
-  )
-  const L = n === 'off' ? 0 : n === 'reduced' ? 24 : 56,
-    D = new Float32Array(L * 3)
-  for (let c = 0; c < L; c += 1)
-    ((D[c * 3] = -4.5 + Math.random() * 2.3),
-      (D[c * 3 + 1] = -0.15 + Math.random() * 1.1),
-      (D[c * 3 + 2] = -0.3 + Math.random() * 0.6))
-  const m = new e.BufferGeometry()
-  m.setAttribute('position', new e.BufferAttribute(D, 3))
-  const C = new e.Points(
-    m,
-    new e.PointsMaterial({
-      color: 16767603,
-      size: 0.09,
-      transparent: !0,
-      opacity: 0.9,
-      depthWrite: !1,
-      blending: e.AdditiveBlending,
-    }),
-  )
-  ;(s.add(C), r.add(s))
   const z = n === 'off' ? 0 : n === 'reduced' ? 55 : 130,
     v = new Float32Array(z * 3)
   for (let c = 0; c < z; c += 1)
@@ -886,57 +670,14 @@ function Le(e, { quality: n, santaFlybyState: o = 'idle' }) {
     }),
   )
   r.add(Z)
-  const Y = 10
-  let G = 0,
-    j = !1
-  function J(c) {
-    o = c
-    const B = c !== 'starting' && c !== 'playing' && c !== 'complete'
-    ;((h.visible = B),
-      (b.visible = B),
-      (f.visible = B),
-      M.forEach((F) => {
-        F.visible = B
-      }),
-      (s.visible = c !== 'complete'),
-      (c === 'playing' || c === 'fallback') && ((G = 0), c === 'fallback' && (j = !1)))
-  }
   return (
-    J(o),
     {
       group: r,
       environment: 'cinematic-winter-village',
       fog: a.fog,
       shadows: a.shadows,
-      setSantaFlybyState: J,
       update({ delta: c, elapsed: B, animationsEnabled: F, pointer }) {
         a.update({ delta: c, elapsed: B, pointer })
-        const U = 18 * Math.tan((45 * Math.PI) / 360),
-          S = U * (window.innerWidth / Math.max(window.innerHeight, 1))
-        if (o === 'complete') s.visible = !1
-        else if (o === 'starting')
-          ((s.visible = !0), s.position.set(-S / 2 - 5, 1.65, 0), s.scale.setScalar(0.82))
-        else if (o === 'playing') {
-          ;((s.visible = !0), (G = Math.min(G + c, Y)))
-          const g = G / Y
-          ;((s.position.x = -S / 2 - 5 + g * (S + 10)),
-            (s.position.y = 1.65 + Math.sin(B * 1.2) * 0.2),
-            s.scale.setScalar(0.82))
-        } else if (!F && !j)
-          (s.position.set(-S / 2 + 1.5, -U / 2 + 1.5, 0), s.scale.setScalar(0.24))
-        else if (j) (s.position.set(-S / 2 + 1.5, -U / 2 + 1.5, 0), s.scale.setScalar(0.24))
-        else if (((G += c), G < Y)) {
-          const g = G / Y
-          ;((s.position.x = -S / 2 - 5 + g * (S + 10)),
-            (s.position.y = 1.65 + Math.sin(B * 1.2) * 0.2),
-            s.scale.setScalar(0.82))
-        } else {
-          ;(s.position.set(-S / 2 + 1.5, -U / 2 + 1.5, 0), s.scale.setScalar(0.24), (j = !0))
-        }
-        M.forEach((g, I) => {
-          const K = (B * 0.6 + I * 0.27) % 1
-          ;((g.position.y = -0.45 - K * 2.3), (g.rotation.z = Math.sin(B * 1.4 + I) * 0.35))
-        })
         const O = A.attributes.position
         for (let g = 0; g < z; g += 1) {
           const I = g * 3 + 1

@@ -454,7 +454,7 @@ test('seasonal canvas respects reduced-motion preference', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.__seasonalFrameRequests)).toBe(0)
 })
 
-test('Christmas Santa flyby uses the Three.js scene without a video overlay', async ({
+test('Christmas Santa flyby uses the transparent video overlay', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -465,7 +465,7 @@ test('Christmas Santa flyby uses the Three.js scene without a video overlay', as
   await page.goto('/')
 
   await expect(page.locator('.seasonal-canvas')).toHaveAttribute('data-seasonal-scene', 'christmas')
-  await expect(page.locator('.santa-flyby-video')).toHaveCount(0)
+  await expect(page.locator('.santa-flyby-video')).toHaveCount(1)
   await expect.poll(() => page.locator('.is-delivering').count()).toBeGreaterThan(0)
 
   await page.setViewportSize({ width: 390, height: 844 })
@@ -531,7 +531,7 @@ test('Christmas landscape stays behind content and keeps hover and Santa control
 
   await page.getByRole('button', { name: "Santa's gift flight" }).click()
   await expect.poll(() => page.evaluate(() => window.__santaFlightRequests)).toBe(1)
-  await expect(page.locator('.santa-flyby-video')).toHaveCount(0)
+  await expect(page.locator('.santa-flyby-video')).toHaveCount(1)
   await expect.poll(() => page.locator('.is-delivering').count()).toBeGreaterThan(0)
 })
 
@@ -550,7 +550,7 @@ test('Christmas 3D landscape is not covered by the backdrop layer', async ({ pag
   )
 })
 
-test('Christmas gift flight can be triggered without a video overlay', async ({ page }) => {
+test('Christmas gift flight can replay the video overlay', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('portfolio-seasonal-selection', 'christmas')
     localStorage.setItem('portfolio-motion', 'on')
@@ -564,7 +564,7 @@ test('Christmas gift flight can be triggered without a video overlay', async ({ 
   await expect.poll(() => page.locator('.is-delivering').count()).toBeGreaterThan(0)
   await page.getByRole('button', { name: "Santa's gift flight" }).click()
   await expect.poll(() => page.evaluate(() => window.__santaFlightRequests)).toBe(1)
-  await expect(page.locator('.santa-flyby-video')).toHaveCount(0)
+  await expect(page.locator('.santa-flyby-video')).toHaveCount(1)
 })
 
 test('seasonal scenes switch, persist, and remain interactive', async ({ page }) => {

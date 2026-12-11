@@ -2,13 +2,6 @@
 import { onBeforeUnmount, onMounted, watch } from 'vue'
 import { usePreferencesStore } from '@/stores/preferences'
 
-const props = defineProps({
-  santaFlybyState: {
-    type: String,
-    default: 'idle',
-  },
-})
-
 const preferences = usePreferencesStore()
 const themeLoaders = {
   default: () => import('@/seasons/default'),
@@ -205,13 +198,11 @@ async function switchScene(theme, force = false) {
     const instance = module.createScene(THREE, {
       quality: preferences.performanceMode,
       animationsEnabled: isAnimationEnabled(),
-      santaFlybyState: props.santaFlybyState,
     })
     instance.theme = theme
     instance.resize?.({ width: window.innerWidth, height: window.innerHeight })
     scene.fog = instance.fog ?? null
     renderer.shadowMap.enabled = Boolean(instance.shadows)
-    instance.setSantaFlybyState?.(props.santaFlybyState)
     scene.add(instance.group)
     instance.update?.({
       delta: 0,
@@ -327,11 +318,6 @@ watch(
 watch(
   () => preferences.performanceMode,
   () => switchScene(preferences.seasonalTheme, true),
-)
-
-watch(
-  () => props.santaFlybyState,
-  (state) => activeScene?.setSantaFlybyState?.(state),
 )
 
 watch(() => preferences.motionEnabled, syncAnimation)

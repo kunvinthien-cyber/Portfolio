@@ -170,7 +170,39 @@ body:has(.app-shell.christmas-mode) {
   opacity: 0.55;
 }
 
+.santa-flyby-layer {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.santa-flyby-video {
+  position: absolute;
+  top: 12vh;
+  left: 0;
+  width: min(96vw, 1100px);
+  height: min(72vh, 640px);
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.santa-flyby-video-ready {
+  opacity: 1;
+  visibility: visible;
+  animation: santa-flyby-cross 10s linear forwards;
+}
+
 @media (max-width: 640px) {
+  .santa-flyby-video {
+    width: 118vw;
+    height: min(58vh, 470px);
+  }
 }
 
 .christmas-mode .portfolio {
@@ -186,6 +218,19 @@ body:has(.app-shell.christmas-mode) {
     animation: none;
   }
 
+  .santa-flyby-video-ready {
+    animation: none;
+  }
+}
+
+@keyframes santa-flyby-cross {
+  0% {
+    transform: translate3d(-112%, 1vh, 0);
+  }
+
+  100% {
+    transform: translate3d(112vw, -1vh, 0);
+  }
 }
 
 .portfolio[data-seasonal-theme='christmas'] { --seasonal-fx: #ffe3a2; --seasonal-fx-glow: #ffe3a288; }
